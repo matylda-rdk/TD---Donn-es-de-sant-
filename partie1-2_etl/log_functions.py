@@ -26,5 +26,14 @@ def get_logger(log_path: str, level: int = logging.INFO) -> logging.Logger:
         # COMPLÉTEZ : créer un logging.FileHandler(log_path, encoding="utf-8")
         #             et un logging.StreamHandler(), leur appliquer
         #             logging.Formatter(FORMAT, DATEFMT), puis les ajouter au logger
-        pass
+        formatter = logging.Formatter(FORMAT, DATEFMT)
+
+        fichier = logging.FileHandler(log_path, mode="a", encoding="utf-8")
+        fichier.setFormatter(formatter)
+
+        console = logging.StreamHandler()
+        console.setFormatter(formatter)
+
+        logger.addHandler(fichier)
+        logger.addHandler(console)
     return logger
