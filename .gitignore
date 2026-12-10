@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+output/
+output_test/
+log/
+rapport_*.html
+.ipynb_checkpoints/
+.DS_Store
